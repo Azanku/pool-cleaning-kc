@@ -93,25 +93,29 @@ export default function HomePage() {
         primaryCTA={{ text: "Get Free Quote", href: "/contact" }}
         secondaryCTA={{ text: "Our Services", href: "/services" }}
         isHomepage={true}
+        youtubeVideoId="W2ycJ1-TotQ"
       />
 
       {/* Services Section */}
-      <section className="py-16 md:py-24">
+      <section className="py-20 md:py-32 bg-gradient-to-b from-white via-sky-50/30 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <AnimatedSection className="text-center mb-12">
-            <span className="text-sky-600 font-semibold text-sm uppercase tracking-wider">
-              What We Offer
+          <AnimatedSection className="text-center mb-16">
+            <span className="inline-flex items-center gap-2 bg-sky-100 text-sky-700 px-4 py-2 rounded-full text-sm font-bold uppercase tracking-wider mb-4">
+              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+              </svg>
+              Expert Services
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-4">
-              Our Pool Services
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+              Our Pool <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-blue-600">Expertise</span>
             </h2>
-            <p className="text-gray-600 max-w-2xl mx-auto text-lg">
+            <p className="text-gray-600 max-w-2xl mx-auto text-xl leading-relaxed">
               From routine cleaning to complete renovations, we offer comprehensive pool services
               to keep your pool in perfect condition.
             </p>
           </AnimatedSection>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {services.map((service, index) => (
               <ServiceCard
                 key={service.title}
@@ -124,13 +128,13 @@ export default function HomePage() {
             ))}
           </div>
 
-          <AnimatedSection className="text-center mt-12">
+          <AnimatedSection className="text-center mt-16">
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 text-sky-600 font-semibold hover:text-sky-700 transition-colors"
+              className="group inline-flex items-center gap-3 bg-slate-900 text-white font-bold px-8 py-4 rounded-full hover:bg-slate-800 transition-all shadow-xl text-lg"
             >
               View All Services
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </Link>
@@ -139,50 +143,54 @@ export default function HomePage() {
       </section>
 
       {/* Why Choose Us Section */}
-      <section className="py-16 md:py-24 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <section className="py-20 md:py-32 bg-slate-900 relative overflow-hidden">
+        {/* Background decoration */}
+        <div className="absolute inset-0">
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl" />
+        </div>
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <AnimatedSection direction="right">
-              <span className="text-sky-600 font-semibold text-sm uppercase tracking-wider">
+              <span className="inline-flex items-center gap-2 bg-white/10 text-cyan-400 px-4 py-2 rounded-full text-sm font-bold uppercase tracking-wider mb-6 border border-white/10">
                 Why Choose Us
               </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-6">
-                The Pool Cleaning KC Difference
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-8 leading-tight">
+                The Pool Cleaning KC <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-sky-400">Difference</span>
               </h2>
-              <p className="text-gray-600 text-lg mb-8">
+              <p className="text-gray-300 text-xl mb-10 leading-relaxed">
                 With over 15 years of experience serving Johnson County, we&apos;ve built our reputation
-                on reliability, expertise, and exceptional customer service. Here&apos;s what sets us apart:
+                on reliability, expertise, and exceptional customer service.
               </p>
 
-              <div className="space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {[
                   {
                     title: "Licensed & Insured",
-                    description: "Fully licensed professionals with comprehensive insurance coverage for your peace of mind.",
+                    description: "Fully licensed professionals with comprehensive insurance coverage.",
+                    icon: "🛡️",
                   },
                   {
-                    title: "Experienced Technicians",
-                    description: "Our team has 15+ years of experience handling pools of all types and sizes.",
+                    title: "15+ Years Experience",
+                    description: "Expert technicians handling pools of all types and sizes.",
+                    icon: "⭐",
                   },
                   {
                     title: "Reliable Service",
-                    description: "We show up on time, every time. Consistent, dependable service you can count on.",
+                    description: "We show up on time, every time. Dependable and consistent.",
+                    icon: "✓",
                   },
                   {
                     title: "Fair Pricing",
-                    description: "Competitive rates with no hidden fees. Transparent pricing on all services.",
+                    description: "Competitive rates with no hidden fees. Full transparency.",
+                    icon: "💎",
                   },
                 ].map((item, index) => (
-                  <div key={index} className="flex gap-4">
-                    <div className="flex-shrink-0 w-12 h-12 bg-sky-100 rounded-xl flex items-center justify-center">
-                      <svg className="w-6 h-6 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-900 text-lg">{item.title}</h3>
-                      <p className="text-gray-600">{item.description}</p>
-                    </div>
+                  <div key={index} className="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-all">
+                    <div className="text-3xl mb-4">{item.icon}</div>
+                    <h3 className="font-bold text-white text-lg mb-2">{item.title}</h3>
+                    <p className="text-gray-400 text-sm">{item.description}</p>
                   </div>
                 ))}
               </div>
@@ -190,41 +198,48 @@ export default function HomePage() {
 
             <AnimatedSection direction="left" delay={0.2}>
               <div className="relative">
-                <div className="bg-gradient-to-br from-sky-500 to-blue-600 rounded-2xl p-8 text-white">
-                  <h3 className="text-2xl font-bold mb-6">Ready for a Cleaner Pool?</h3>
-                  <ul className="space-y-4 mb-8">
+                <div className="bg-gradient-to-br from-cyan-500 via-sky-500 to-blue-600 rounded-3xl p-10 text-white shadow-2xl shadow-sky-500/20">
+                  <div className="absolute -top-6 -right-6 w-20 h-20 bg-amber-400 rounded-2xl flex items-center justify-center shadow-xl">
+                    <svg className="w-10 h-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                    </svg>
+                  </div>
+                  <h3 className="text-3xl font-bold mb-8">Ready for a Cleaner Pool?</h3>
+                  <ul className="space-y-5 mb-10">
                     {[
                       "Free, no-obligation quotes",
                       "Same-day response guaranteed",
                       "Flexible scheduling options",
-                      "Satisfaction guaranteed",
+                      "100% satisfaction guaranteed",
                     ].map((item, index) => (
-                      <li key={index} className="flex items-center gap-3">
-                        <svg className="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                        </svg>
-                        <span>{item}</span>
+                      <li key={index} className="flex items-center gap-4">
+                        <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
+                          <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                          </svg>
+                        </div>
+                        <span className="text-lg">{item}</span>
                       </li>
                     ))}
                   </ul>
-                  <div className="space-y-3">
+                  <div className="space-y-4">
                     <Link
                       href="/contact"
-                      className="block w-full text-center bg-gradient-to-r from-amber-500 to-orange-500 text-white font-semibold px-6 py-4 rounded-xl hover:from-amber-600 hover:to-orange-600 transition-all"
+                      className="block w-full text-center bg-white text-slate-900 font-bold px-6 py-5 rounded-2xl hover:bg-gray-100 transition-all shadow-xl text-lg"
                     >
                       Get Your Free Quote
                     </Link>
                     <a
                       href="tel:913-270-0518"
-                      className="block w-full text-center bg-white/20 text-white font-semibold px-6 py-4 rounded-xl hover:bg-white/30 transition-all"
+                      className="flex items-center justify-center gap-3 w-full text-center bg-white/20 text-white font-bold px-6 py-5 rounded-2xl hover:bg-white/30 transition-all text-lg"
                     >
+                      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                      </svg>
                       Call (913) 270-0518
                     </a>
                   </div>
                 </div>
-                {/* Decorative elements */}
-                <div className="absolute -top-4 -right-4 w-24 h-24 bg-amber-400 rounded-full opacity-20 blur-2xl" />
-                <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-sky-400 rounded-full opacity-20 blur-2xl" />
               </div>
             </AnimatedSection>
           </div>
@@ -235,30 +250,35 @@ export default function HomePage() {
       <Testimonials />
 
       {/* Service Areas */}
-      <section className="py-16 md:py-24">
+      <section className="py-20 md:py-32 bg-gradient-to-b from-gray-50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <AnimatedSection className="text-center mb-12">
-            <span className="text-sky-600 font-semibold text-sm uppercase tracking-wider">
+          <AnimatedSection className="text-center mb-16">
+            <span className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-700 px-4 py-2 rounded-full text-sm font-bold uppercase tracking-wider mb-4">
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              </svg>
               Service Areas
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-4">
-              Proudly Serving Johnson County & KC Metro
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+              Proudly Serving <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-teal-600">KC Metro</span>
             </h2>
-            <p className="text-gray-600 max-w-2xl mx-auto text-lg">
+            <p className="text-gray-600 max-w-2xl mx-auto text-xl leading-relaxed">
               We provide professional pool services throughout the Kansas City metropolitan area,
               with a focus on Johnson County communities.
             </p>
           </AnimatedSection>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {serviceAreas.map((area, index) => (
               <AnimatedSection key={area} delay={index * 0.05}>
-                <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 text-center hover:shadow-md hover:border-sky-200 transition-all">
-                  <svg className="w-8 h-8 text-sky-500 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                  <h3 className="font-semibold text-gray-900">{area}</h3>
+                <div className="group bg-white rounded-2xl p-6 md:p-8 shadow-lg border border-gray-100 text-center hover:shadow-xl hover:border-emerald-200 transition-all hover:-translate-y-1 cursor-pointer">
+                  <div className="w-14 h-14 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg group-hover:shadow-emerald-500/25 transition-shadow">
+                    <svg className="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
+                  <h3 className="font-bold text-gray-900 text-lg group-hover:text-emerald-600 transition-colors">{area}</h3>
                 </div>
               </AnimatedSection>
             ))}
@@ -274,31 +294,46 @@ export default function HomePage() {
       />
 
       {/* Final CTA */}
-      <section className="py-16 md:py-24 bg-gradient-to-r from-sky-600 to-blue-700">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="py-24 md:py-40 relative overflow-hidden">
+        {/* Background with gradient and pattern */}
+        <div className="absolute inset-0 bg-gradient-to-br from-sky-600 via-blue-600 to-indigo-700">
+          {/* Decorative elements */}
+          <div className="absolute inset-0">
+            <div className="absolute top-0 left-0 w-full h-full bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxjaXJjbGUgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjA1IiBjeD0iMzAiIGN5PSIzMCIgcj0iNCIvPjwvZz48L3N2Zz4=')] opacity-50" />
+          </div>
+          <div className="absolute -top-40 -right-40 w-80 h-80 bg-white/10 rounded-full blur-3xl" />
+          <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-cyan-500/20 rounded-full blur-3xl" />
+        </div>
+
+        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <AnimatedSection>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              Ready for a Crystal Clear Pool?
+            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white px-5 py-2 rounded-full text-sm font-semibold mb-8 border border-white/20">
+              <span className="w-2 h-2 bg-amber-400 rounded-full animate-pulse" />
+              Limited Time Offer
+            </div>
+            <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+              Ready for a <br className="hidden md:block" />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-yellow-300">Crystal Clear</span> Pool?
             </h2>
-            <p className="text-sky-100 text-lg mb-8 max-w-2xl mx-auto">
+            <p className="text-sky-100 text-xl md:text-2xl mb-12 max-w-3xl mx-auto leading-relaxed">
               Join hundreds of satisfied pool owners in the Kansas City area. Get your free quote today
               and experience the Pool Cleaning KC difference.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-5 justify-center">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-semibold px-8 py-4 rounded-full hover:from-amber-600 hover:to-orange-600 transition-all shadow-lg text-lg"
+                className="group inline-flex items-center justify-center gap-3 bg-gradient-to-r from-amber-400 to-orange-500 text-slate-900 font-bold px-10 py-6 rounded-full hover:from-amber-300 hover:to-orange-400 transition-all shadow-2xl shadow-amber-500/30 text-xl"
               >
                 Get Free Quote
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                <svg className="w-6 h-6 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
               </Link>
               <a
                 href="tel:913-270-0518"
-                className="inline-flex items-center justify-center gap-2 bg-white/20 text-white font-semibold px-8 py-4 rounded-full hover:bg-white/30 transition-all text-lg"
+                className="inline-flex items-center justify-center gap-3 bg-white text-slate-900 font-bold px-10 py-6 rounded-full hover:bg-gray-100 transition-all shadow-xl text-xl"
               >
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-6 h-6 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
                 (913) 270-0518

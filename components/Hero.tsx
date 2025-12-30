@@ -18,6 +18,7 @@ interface HeroProps {
   showPhone?: boolean;
   backgroundImage?: string;
   isHomepage?: boolean;
+  youtubeVideoId?: string;
 }
 
 export default function Hero({
@@ -28,54 +29,87 @@ export default function Hero({
   secondaryCTA,
   showPhone = true,
   isHomepage = false,
+  youtubeVideoId,
 }: HeroProps) {
   return (
-    <section className="relative min-h-[90vh] md:min-h-screen flex items-center overflow-hidden">
-      {/* Background with Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-sky-900">
-        {/* Animated Background Elements */}
-        <div className="absolute inset-0 overflow-hidden">
-          <motion.div
-            className="absolute -top-1/2 -left-1/2 w-full h-full bg-gradient-to-br from-sky-500/20 to-transparent rounded-full blur-3xl"
-            animate={{
-              x: [0, 50, 0],
-              y: [0, 30, 0],
-            }}
-            transition={{
-              duration: 10,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
-          <motion.div
-            className="absolute -bottom-1/2 -right-1/2 w-full h-full bg-gradient-to-tl from-blue-500/20 to-transparent rounded-full blur-3xl"
-            animate={{
-              x: [0, -50, 0],
-              y: [0, -30, 0],
-            }}
-            transition={{
-              duration: 12,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
+    <section className="relative min-h-screen flex items-center overflow-hidden">
+      {/* YouTube Video Background */}
+      {youtubeVideoId && (
+        <div className="absolute inset-0 w-full h-full overflow-hidden">
+          <div className="absolute inset-0 w-[300%] h-[300%] -top-[100%] -left-[100%]">
+            <iframe
+              src={`https://www.youtube.com/embed/${youtubeVideoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${youtubeVideoId}&showinfo=0&modestbranding=1&rel=0&iv_load_policy=3&playsinline=1&enablejsapi=1&origin=${typeof window !== 'undefined' ? window.location.origin : ''}`}
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full"
+              style={{ 
+                aspectRatio: '16/9',
+                minWidth: '100%',
+                minHeight: '100%',
+                width: 'auto',
+                height: 'auto',
+                pointerEvents: 'none'
+              }}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              title="Background Video"
+            />
+          </div>
+          {/* Video Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/70 to-slate-900/50" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-slate-900/40" />
         </div>
+      )}
 
-        {/* Wave Pattern */}
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg
-            viewBox="0 0 1440 200"
-            className="w-full h-auto fill-white"
-            preserveAspectRatio="none"
-          >
-            <path d="M0,160L48,144C96,128,192,96,288,90.7C384,85,480,107,576,122.7C672,139,768,149,864,138.7C960,128,1056,96,1152,90.7C1248,85,1344,107,1392,117.3L1440,128L1440,200L1392,200C1344,200,1248,200,1152,200C1056,200,960,200,864,200C768,200,672,200,576,200C480,200,384,200,288,200C192,200,96,200,48,200L0,200Z" />
-          </svg>
+      {/* Fallback Background with Gradient */}
+      {!youtubeVideoId && (
+        <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-sky-900">
+          {/* Animated Background Elements */}
+          <div className="absolute inset-0 overflow-hidden">
+            <motion.div
+              className="absolute -top-1/2 -left-1/2 w-full h-full bg-gradient-to-br from-sky-500/20 to-transparent rounded-full blur-3xl"
+              animate={{
+                x: [0, 50, 0],
+                y: [0, 30, 0],
+              }}
+              transition={{
+                duration: 10,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            />
+            <motion.div
+              className="absolute -bottom-1/2 -right-1/2 w-full h-full bg-gradient-to-tl from-blue-500/20 to-transparent rounded-full blur-3xl"
+              animate={{
+                x: [0, -50, 0],
+                y: [0, -30, 0],
+              }}
+              transition={{
+                duration: 12,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            />
+          </div>
         </div>
+      )}
+
+      {/* Decorative Elements */}
+      <div className="absolute top-20 right-10 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl" />
+      <div className="absolute bottom-20 left-10 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl" />
+
+      {/* Wave Pattern at Bottom */}
+      <div className="absolute bottom-0 left-0 right-0 z-10">
+        <svg
+          viewBox="0 0 1440 120"
+          className="w-full h-auto fill-white"
+          preserveAspectRatio="none"
+        >
+          <path d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z" />
+        </svg>
       </div>
 
       {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-32 md:pt-32 md:pb-40">
-        <div className="max-w-3xl">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-40 md:pt-40 md:pb-48">
+        <div className="max-w-4xl">
           {/* Subtitle Badge */}
           {subtitle && (
             <motion.div
@@ -83,8 +117,8 @@ export default function Hero({
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <span className="inline-flex items-center gap-2 bg-sky-500/20 text-sky-300 px-4 py-1.5 rounded-full text-sm font-medium border border-sky-500/30 mb-6">
-                <span className="w-2 h-2 bg-sky-400 rounded-full animate-pulse" />
+              <span className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white px-5 py-2 rounded-full text-sm font-semibold border border-white/20 mb-8">
+                <span className="w-2 h-2 bg-amber-400 rounded-full animate-pulse" />
                 {subtitle}
               </span>
             </motion.div>
@@ -95,19 +129,15 @@ export default function Hero({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6"
+            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white leading-[1.05] mb-8 tracking-tight"
           >
-            {title.split(" ").map((word, index) => (
-              <span key={index}>
-                {word === "Pool" || word === "Cleaning" || word === "KC" ? (
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-cyan-300">
-                    {word}{" "}
-                  </span>
-                ) : (
-                  `${word} `
-                )}
-              </span>
-            ))}
+            <span className="block">Professional</span>
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-400">
+              Pool Services
+            </span>
+            <span className="block text-3xl sm:text-4xl md:text-5xl mt-4 font-medium text-white/90">
+              in Kansas City
+            </span>
           </motion.h1>
 
           {/* Description */}
@@ -115,7 +145,7 @@ export default function Hero({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg sm:text-xl text-gray-300 mb-8 leading-relaxed max-w-2xl"
+            className="text-xl sm:text-2xl text-white/80 mb-10 leading-relaxed max-w-2xl font-light"
           >
             {description}
           </motion.p>
@@ -129,11 +159,11 @@ export default function Hero({
           >
             <Link
               href={primaryCTA.href}
-              className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-semibold px-8 py-4 rounded-full hover:from-amber-600 hover:to-orange-600 transition-all shadow-lg hover:shadow-amber-500/25 text-lg"
+              className="group inline-flex items-center justify-center gap-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold px-8 py-5 rounded-full hover:from-amber-400 hover:to-orange-400 transition-all shadow-2xl shadow-amber-500/30 text-lg"
             >
               {primaryCTA.text}
               <svg
-                className="w-5 h-5"
+                className="w-5 h-5 group-hover:translate-x-1 transition-transform"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -141,7 +171,7 @@ export default function Hero({
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  strokeWidth={2}
+                  strokeWidth={2.5}
                   d="M17 8l4 4m0 0l-4 4m4-4H3"
                 />
               </svg>
@@ -150,7 +180,7 @@ export default function Hero({
             {secondaryCTA && (
               <Link
                 href={secondaryCTA.href}
-                className="inline-flex items-center justify-center gap-2 bg-white/10 text-white font-semibold px-8 py-4 rounded-full hover:bg-white/20 transition-all border border-white/20 text-lg"
+                className="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-sm text-white font-semibold px-8 py-5 rounded-full hover:bg-white/20 transition-all border border-white/30 text-lg"
               >
                 {secondaryCTA.text}
               </Link>
@@ -159,10 +189,10 @@ export default function Hero({
             {showPhone && (
               <a
                 href="tel:913-270-0518"
-                className="inline-flex items-center justify-center gap-2 bg-white/10 text-white font-semibold px-8 py-4 rounded-full hover:bg-white/20 transition-all border border-white/20 text-lg"
+                className="inline-flex items-center justify-center gap-3 bg-white text-slate-900 font-bold px-8 py-5 rounded-full hover:bg-gray-100 transition-all shadow-xl text-lg"
               >
                 <svg
-                  className="w-5 h-5"
+                  className="w-5 h-5 text-sky-600"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -185,10 +215,10 @@ export default function Hero({
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="flex flex-wrap items-center gap-6 mt-12 pt-8 border-t border-white/10"
+              className="flex flex-wrap items-center gap-8 mt-14"
             >
-              <div className="flex items-center gap-2">
-                <div className="flex -space-x-1">
+              <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm px-5 py-3 rounded-full border border-white/20">
+                <div className="flex -space-x-0.5">
                   {[...Array(5)].map((_, i) => (
                     <svg
                       key={i}
@@ -200,12 +230,12 @@ export default function Hero({
                     </svg>
                   ))}
                 </div>
-                <span className="text-white font-medium">4.9/5 Rating</span>
+                <span className="text-white font-semibold">4.9/5 Rating</span>
               </div>
-              <div className="h-6 w-px bg-white/20 hidden sm:block" />
-              <div className="flex items-center gap-2 text-gray-300">
+
+              <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm px-5 py-3 rounded-full border border-white/20">
                 <svg
-                  className="w-5 h-5 text-green-400"
+                  className="w-6 h-6 text-emerald-400"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -217,12 +247,12 @@ export default function Hero({
                     d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
                   />
                 </svg>
-                <span>Licensed & Insured</span>
+                <span className="text-white font-semibold">Licensed & Insured</span>
               </div>
-              <div className="h-6 w-px bg-white/20 hidden sm:block" />
-              <div className="flex items-center gap-2 text-gray-300">
+
+              <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm px-5 py-3 rounded-full border border-white/20">
                 <svg
-                  className="w-5 h-5 text-sky-400"
+                  className="w-6 h-6 text-cyan-400"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -234,13 +264,33 @@ export default function Hero({
                     d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
                   />
                 </svg>
-                <span>15+ Years Experience</span>
+                <span className="text-white font-semibold">15+ Years Experience</span>
               </div>
             </motion.div>
           )}
         </div>
       </div>
+
+      {/* Scroll Indicator */}
+      {isHomepage && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1, duration: 0.6 }}
+          className="absolute bottom-32 left-1/2 -translate-x-1/2 z-20 hidden md:block"
+        >
+          <motion.div
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity }}
+            className="flex flex-col items-center gap-2 text-white/60"
+          >
+            <span className="text-sm font-medium">Scroll to explore</span>
+            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </motion.div>
+        </motion.div>
+      )}
     </section>
   );
 }
-
